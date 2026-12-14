@@ -22,6 +22,9 @@ function checkLine(line: string): number {
   if (/[\r\n]/.test(line)) {
     throw new Error("holiday must fit on one line");
   }
+  if (line !== line.trim() || line.includes("\t") || line.includes("  ")) {
+    throw new Error("holiday must use single spaces with no tabs or padding");
+  }
   if (chars < MIN_CHARS || chars > MAX_CHARS) {
     throw new Error(`holiday is ${chars} chars, gate allows ${MIN_CHARS}-${MAX_CHARS}`);
   }
